@@ -1,0 +1,309 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+%-------------------- بسته‌های پایه --------------------
+\usepackage[
+  top=2.0cm,
+  bottom=2.1cm,
+  left=2.0cm,
+  right=2.0cm
+]{geometry}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[many]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\usepackage{xepersian}
+
+%-------------------- تنظیم قلم‌ها --------------------
+\IfFileExists{fonts/XB Niloofar.ttf}{%
+  \settextfont[
+    Path=fonts/,
+    Scale=1.05,
+    BoldFont={XB NiloofarBd.ttf},
+    ItalicFont={XB NiloofarIt.ttf},
+    BoldItalicFont={XB NiloofarBdIt.ttf}
+  ]{XB Niloofar.ttf}
+  \setlatintextfont[
+    Path=fonts/,
+    Scale=0.92,
+    BoldFont={DejaVuSerif-Bold.ttf},
+    ItalicFont={DejaVuSerif-Italic.ttf},
+    BoldItalicFont={DejaVuSerif-BoldItalic.ttf}
+  ]{DejaVuSerif.ttf}
+  \setdigitfont[
+    Path=fonts/,
+    Scale=1.03,
+    BoldFont={Yas Bd.ttf},
+    ItalicFont={Yas It.ttf},
+    BoldItalicFont={Yas BdIt.ttf}
+  ]{Yas.ttf}
+}{%
+  \settextfont[Scale=1.05]{XB Niloofar}
+  \setlatintextfont[Scale=0.95]{DejaVu Serif}
+  \setdigitfont[Scale=1.03]{Yas}
+}
+
+%-------------------- رنگ‌ها و سبک سند --------------------
+\definecolor{CourseTeal}{HTML}{176B69}
+\definecolor{CourseTealDark}{HTML}{0E4A48}
+\definecolor{CoursePale}{HTML}{F2F8F7}
+\definecolor{CourseGold}{HTML}{C18B2D}
+\definecolor{CourseGoldPale}{HTML}{FDF8EE}
+\definecolor{CourseGray}{HTML}{5E6B69}
+\definecolor{CourseInk}{HTML}{222E2D}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=CourseTeal,
+  citecolor=CourseTeal,
+  urlcolor=CourseTeal,
+  pdftitle={Eigenstate Thermalization in the 1D Mixed-Field Ising Chain},
+  pdfauthor={Reza Sattary}
+}
+
+\linespread{1.14}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.40em}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}
+  {\Needspace{6\baselineskip}\large\bfseries\color{CourseTealDark}}
+  {\thesection.}{0.55em}{}
+  [\vspace{-0.45em}\textcolor{CourseTeal!35}{\rule{\linewidth}{0.5pt}}\nopagebreak]
+
+\titlespacing*{\section}{0pt}{0.90em}{0.32em}
+\titlespacing*{\subsection}{0pt}{0.65em}{0.18em}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{CourseInk}}
+  {\thesubsection}{0.55em}{}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=CourseTealDark},
+  margin=0.3cm,
+  skip=4pt
+}
+
+\newtcolorbox{abstractbox}{
+  enhanced,
+  colback=CoursePale,
+  colframe=CourseTeal!75,
+  boxrule=0.6pt,
+  arc=1.6mm,
+  left=3.5mm, right=3.5mm, top=2.0mm, bottom=2.0mm,
+  before skip=2.0mm, after skip=3.0mm
+}
+
+%====================================================================
+% مشخصات پروژه
+%====================================================================
+\newcommand{\projectcode}{P43}
+\newcommand{\papertitle}{گرمایی شدن سامانه‌های کوانتومی بسته و آزمون عددی \lr{ETH} در زنجیرهٔ \lr{Ising} با میدان مختلط}
+\newcommand{\studentname}{رضا ستاری}
+\newcommand{\studentid}{۱۴۰۴۱۵۰۷}
+\newcommand{\studentemail}{sattary@iasbs.ac.ir}
+\newcommand{\courseterm}{مکانیک آماری ۳ \textbar\ نیم‌سال اول ۱۴۰۵–۱۴۰۶}
+
+\makeatletter
+\def\ps@paperplain{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{{\footnotesize\color{CourseGray}\courseterm}\hfill{\footnotesize\color{CourseGray}پروژهٔ \lr{\projectcode}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil{\footnotesize\color{CourseGray}صفحهٔ \thepage\ از \pageref{LastPage}}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@paperfirst{%
+  \let\@mkboth\@gobbletwo
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\hfil{\footnotesize\color{CourseGray}صفحهٔ \thepage\ از \pageref{LastPage}}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{paperplain}
+
+%====================================================================
+\begin{document}
+\thispagestyle{paperfirst}
+
+\vspace*{-6mm}
+\noindent
+{\footnotesize\bfseries\color{CourseTeal}\courseterm}
+\hfill
+{\footnotesize\bfseries\color{white}\colorbox{CourseTealDark}{\strut\;\lr{\projectcode}\;}}
+
+\vspace{1.2mm}
+\noindent\textcolor{CourseTeal}{\rule{\linewidth}{0.9pt}}
+
+\begin{center}
+  \vspace{2.0mm}
+  {\Large\bfseries\color{CourseTealDark}\papertitle\par}
+  \vspace{1.8mm}
+  {\normalsize\bfseries\color{CourseInk}\studentname}\\[0.6mm]
+  {\small\color{CourseGray}شمارهٔ دانشجویی: \studentid\quad\textbar\quad رایانامه: \lr{\studentemail}}
+\end{center}
+
+%-------------------- چکیده --------------------
+\begin{abstractbox}
+  \small
+  \textbf{\color{CourseTealDark}چکیده.}\enspace
+  در این گزارش، سازوکار گرمایی شدن یک سامانهٔ کوانتومی منزوی را در چارچوب فرضیهٔ گرمایی شدن ویژه‌حالت‌ها (\lr{ETH}) بررسی می‌کنیم. زنجیرهٔ اسپین نیمهٔ \lr{Ising} یک‌بعدی با شرایط مرزی تناوبی و میدان‌های عرضی و طولی را در طول‌های $N = 8$ تا $18$ و در بخش‌های تقارنی تفکیک‌شده به‌طور دقیق قطری می‌کنیم. دو رژیم انتگرال‌پذیر ($h_z = 0$) و غیرانتگرال‌پذیر ($h_z = 0.8090$) را برای دو مشاهده‌پذیر موضعی $\sigma_1^x$ و $\sigma_1^z\sigma_3^z$ مقایسه می‌کنیم. در رژیم آشوبناک، پراکندگی عناصر قطری در مرکز طیف به‌صورت نمایی مانند $D^{-1/2}$ کاهش می‌یابد و نسبت فاصلهٔ ترازها به مقدار \lr{GOE} ($\langle r \rangle = 0.527$) نزدیک می‌شود، ولی در حالت انتگرال‌پذیر پراکندگی بزرگ و از مرتبهٔ یک می‌ماند. همچنین به‌طور کمّی نشان می‌دهیم چرا اندازه‌های کوچک ($N = 8$ و $10$) به دلیل نویز آماری، رفتار پیشامجانبی و اختلاف $O(1/N)$ آنسامبل کانونی و میکروکانونی، آزمون \lr{ETH} را محدود می‌کنند.
+\end{abstractbox}
+
+%====================================================================
+\section{مقدمه و صورت مسئله}
+%====================================================================
+
+در مکانیک آماری تعادلی، معمولاً فرض می‌کنیم سامانه در تماس با یک مخزن حرارتی بزرگ به توزیع کانونی می‌رسد. اما اگر یک سامانهٔ بس‌ذره‌ای کوانتومی کاملاً منزوی باشد و از حالت خالص نامتعادل $|\psi(0)\rangle$ تحت تحول یکانی پیش برود، چگونه مشاهده‌پذیرهای موضعی آن در زمان‌های بلند رفتار گرمایی نشان می‌دهند؟ در تحول یکانی، کل سامانه همواره در حالت خالص می‌ماند، آنتروپی \lr{von Neumann} کل صفر است و وزن هر ویژه‌حالت انرژی $E_\alpha$ برابر $|c_\alpha|^2$ و مستقل از زمان باقی می‌ماند. بنابراین سامانه به‌صورت کلی هیچ‌گاه به حالت مخلوط گرمایی تبدیل نمی‌شود و گرمایی شدن فقط برای زیرسامانه‌ها یا عملگرهای موضعی معنا دارد؛ در این تصویر، بقیهٔ سامانه نقش مخزن حرارتی مؤثر را برای بخش موضعی بازی می‌کند~\cite{dalessio2016}.
+
+پاسخ این پارادوکس در فرضیهٔ گرمایی شدن ویژه‌حالت‌ها (\lr{ETH}) است که توسط \lr{Deutsch}~\cite{deutsch1991} و \lr{Srednicki}~\cite{srednicki1994} مطرح شد و در مدل‌های شبکه‌ای توسط \lr{Rigol} و همکاران~\cite{rigol2008} به‌طور عددی بررسی شد. بر پایهٔ \lr{ETH}، در یک سامانهٔ غیرانتگرال‌پذیر (آشوبناک) ویژگی‌های گرمایی از پیش درون تک‌تک ویژه‌حالت‌های انرژی وجود دارند و مقدار چشمداشتی هر عملگر موضعی، تابعی هموار از انرژی است که با میانگین میکروکانونی هم‌خوانی دارد. در مقابل، سامانه‌های انتگرال‌پذیر به‌سبب داشتن تعداد ماکروسکوپی کمیت‌های پایستهٔ موضعی از \lr{ETH} پیروی نمی‌کنند و ویژه‌حالت‌های هم‌انرژی آن‌ها مقادیر موضعی متفاوتی دارند.
+
+در این پروژه، نخست آزمون عددی \lr{ETH} را در زنجیرهٔ \lr{Ising} با میدان عرضی و طولی انجام می‌دهیم و دو حالت انتگرال‌پذیر و غیرانتگرال‌پذیر را با تفکیک کامل تقارن‌ها مقایسه می‌کنیم. سپس با گسترش قطری‌سازی دقیق از $N = 8$ تا $N = 18$، به‌طور کمّی نشان می‌دهیم اندازه‌های کوچک ($N = 8$ و $10$) چه محدودیت‌هایی برای تشخیص گرمایی شدن ایجاد می‌کنند.
+
+%====================================================================
+\section{مدل، تقارن‌ها و چارچوب نظری \lr{ETH}}
+%====================================================================
+
+زنجیرهٔ یک‌بعدی اسپین نیمهٔ \lr{Ising} با $N$ جایگاه و شرایط مرزی تناوبی ($\sigma_{N+1}^\mu \equiv \sigma_1^\mu$) را با هامیلتونی زیر در نظر می‌گیریم:
+\begin{equation}
+  H = \sum_{j=1}^{N} \bigl( J\,\sigma_j^z \sigma_{j+1}^z + h_x\,\sigma_j^x + h_z\,\sigma_j^z \bigr),
+  \label{eq:hamiltonian}
+\end{equation}
+که در آن $\sigma_j^{x,z}$ ماتریس‌های \lr{Pauli} در جایگاه $j$ هستند و مقیاس‌ها را با $J = 1$ و $k_B = 1$ بی‌بُعد می‌کنیم. با ثابت نگه داشتن $h_x = 0.9045$، دو رژیم را مقایسه می‌کنیم: در حالت انتگرال‌پذیر ($h_z = 0$)، مدل با تبدیل \lr{Jordan--Wigner} به فرمیون‌های آزاد نگاشت می‌شود و $N$ کمیت پایستهٔ مستقل (اعداد اشغال مُدهای شبه‌ذره) دارد؛ در حالت غیرانتگرال‌پذیر ($h_z = 0.8090$) که نقطهٔ استاندارد \lr{Kim}، \lr{Ikeda} و \lr{Huse}~\cite{kim2014} است، میدان طولی ساختار فرمیون آزاد را به‌شدت می‌شکند و هیچ کمیت پایستهٔ موضعی دیگری جز انرژی باقی نمی‌گذارد.
+
+تفکیک تقارن‌های گسسته برای آزمون درست \lr{ETH} و آمار ترازها ضروری است؛ زیرا مخلوط کردن زیرفضاهای نامرتبط هم پراکندگی مصنوعی می‌سازد و هم دافعهٔ ترازها را پنهان می‌کند~\cite{dalessio2016}. هامیلتونی~\eqref{eq:hamiltonian} در هر دو رژیم تحت انتقال مکانی $T$ (تکانهٔ $k = 2\pi m/N$) و بازتاب مکانی $P$ (پاریتهٔ $p = \pm 1$ در $k = 0, \pi$) ناورداست. اما در $h_z = 0$ یک تقارن $\mathbb{Z}_2$ اضافی به شکل وارون‌سازی اسپین $\Pi_x = \prod_{j=1}^N \sigma_j^x$ (با ویژه‌مقدار $p_x = \pm 1$) نیز با $H$، $T$ و $P$ جابه‌جا می‌شود که میدان $h_z \neq 0$ آن را می‌شکند. بنابراین، در حالت آشوبناک بخش $(k=0, P=+1)$ و در حالت انتگرال‌پذیر بخش تفکیک‌شدهٔ $(k=0, P=+1, p_x=+1)$ را بررسی می‌کنیم.
+
+از آنجا که عملگر $\sigma_1^z$ تحت $\Pi_x$ فرد است، مقدار قطری آن در هر ویژه‌حالت بخش $p_x$ معین در $h_z = 0$ دقیقاً صفر می‌شود و برای مقایسه مناسب نیست. به جای آن دو مشاهده‌پذیر موضعی زوج تحت $\Pi_x$، $T$ و $P$ انتخاب می‌کنیم: مغناطش عرضی تک‌جایگاهی $\sigma_1^x$ و همبستگی همسایهٔ دوم $\sigma_1^z\sigma_3^z$. عملگر $\sigma_1^z\sigma_3^z$ در هامیلتونی~\eqref{eq:hamiltonian} حضور ندارد و بنابراین هموار شدن آن برحسب انرژی نمی‌تواند اثر یک ترکیب خطی ساده از جمله‌های $H$ باشد. همچنین در بخش $k = 0$، ناوردایی انتقالی باعث می‌شود مقدار چشمداشتی تک‌جایگاهی با میانگین مکانی روی کل زنجیره یکسان باشد.
+
+طبق فرضیهٔ \lr{ETH}، عناصر ماتریسی عملگر موضعی $\hat{O}$ در پایهٔ ویژه‌حالت‌های انرژی $\{|E_\alpha\rangle\}$ به شکل زیر است~\cite{srednicki1994,dalessio2016}:
+\begin{equation}
+  O_{\alpha\beta} \equiv \langle E_\alpha | \hat{O} | E_\beta \rangle = O(\bar{E})\,\delta_{\alpha\beta} + e^{-S(\bar{E})/2}\, f_O(\bar{E}, \omega)\, R_{\alpha\beta},
+  \label{eq:eth}
+\end{equation}
+که در آن $\bar{E} = (E_\alpha + E_\beta)/2$ انرژی میانگین، $\omega = E_\alpha - E_\beta$ اختلاف انرژی، $S(\bar{E})$ آنتروپی ترمودینامیکی و $O(\bar{E})$ و $f_O(\bar{E},\omega)$ توابعی هموار هستند. کمیت حقیقی $R_{\alpha\beta}$ نیز متغیری تصادفی با میانگین صفر و واریانس یک (و برای عناصر قطری در تقارن وارون‌سازی زمانی با واریانس $2$) است. برای حالت اولیه‌ای با عدم قطعیت انرژی کوچک حول $E_0$، همواری $O(\bar{E})$ باعث می‌شود میانگین زمانی بلندمدت با مقدار میکروکانونی $O(E_0)$ برابر شود و جملهٔ دوم، افت‌وخیزهای زمانی را با عامل نمایی $e^{-S/2}$ سرکوب کند.
+
+%====================================================================
+\section{روش عددی و نتایج}
+%====================================================================
+
+\subsection{قطری‌سازی دقیق در زیرفضای متقارن و معیارهای سنجش}
+
+در نمایش بدیهی گروه تقارن $G$ (یعنی $G = \langle T, P\rangle$ با مرتبهٔ $2N$ برای $h_z \neq 0$ و $G = \langle T, P, \Pi_x\rangle$ با مرتبهٔ $4N$ برای $h_z = 0$)، هر پیکربندی محاسباتی به یک مدار یکتا $\mathcal{O}_a$ با اندازهٔ $M_a$ و کمترین نمایندهٔ $r_a$ تعلق دارد. جمع بهنجارشده روی هر مدار یک پایهٔ متعامد و بهنجار دقیق می‌سازد و عناصر ماتریسی عملگرهای $G$-ناوردا از نسبت $\sqrt{M_a/M_b}$ روی نماینده‌های $r_a$ به دست می‌آیند. این کاهش، بُعد ماتریس را در $N = 18$ از $2^{18} = 262\,144$ به $D = 7685$ (آشوبناک) و $D = 3914$ (انتگرال‌پذیر) پایین می‌آورد و قطری‌سازی کامل با \lr{SciPy} را در کمتر از نیم دقیقه ممکن می‌کند. برای اطمینان از درستی کد، در $N = 8$ تمام ویژه‌مقدارها و عناصر قطری $\sigma_1^x$ و $\sigma_1^z\sigma_3^z$ را با قطری‌سازی کل فضای $256$-بُعدی مقایسه کردیم (خطای کمتر از $10^{-12}$) و انرژی حالت پایهٔ $h_z = 0$ ($E_0 = -9.7933072854$) با جواب تحلیلی \lr{Jordan--Wigner} تا $12$ رقم منطبق بود.
+
+برای سنجش کمّی \lr{ETH} بدون وابستگی به انتخاب آنسامبل یا عرض پنجرهٔ هموارسازی، اختلاف میانگین ویژه‌حالت‌های مجاور~\cite{kim2014} را در بازهٔ مرکزی $|E_\alpha/(NJ)| \le 0.25$ و همچنین نسبت فاصلهٔ ترازهای متوالی را در نیمهٔ میانی طیف (حذف $25\%$ هر دو لبه) محاسبه می‌کنیم:
+\begin{equation}
+  \Delta_{\mathrm{adj}} O = \frac{1}{N_W - 1}\sum_{\alpha \in W} \bigl|O_{\alpha+1,\alpha+1} - O_{\alpha\alpha}\bigr|,
+  \qquad
+  r_n = \frac{\min(\delta_n, \delta_{n+1})}{\max(\delta_n, \delta_{n+1})},
+  \label{eq:metrics}
+\end{equation}
+که در آن $N_W$ تعداد حالت‌های پنجرهٔ مرکزی و $\delta_n = E_{n+1} - E_n$ است. میانگین $\langle r\rangle$ بدون نیاز به بازکردن طیف (\lr{unfolding})، آشوب را از انتگرال‌پذیری جدا می‌کند: در حد بزرگ، مقدار \lr{GOE} برابر $0.5307$ و مقدار \lr{Poisson} برابر $2\ln 2 - 1 \approx 0.3863$ است~\cite{atas2013}.
+
+\subsection{پراکندگی عناصر قطری و مقایسه با آنسامبل کانونی}
+
+شکل~\ref{fig:scatter} عناصر قطری $\langle E_\alpha|\sigma_1^x|E_\alpha\rangle$ را برحسب چگالی انرژی $E_\alpha/(NJ)$ در $N = 10$ و $N = 18$ همراه با منحنی گرمایی کانونی $\langle\sigma_1^x\rangle_{\mathrm{can}} = \mathrm{Tr}(\sigma_1^x e^{-\beta H})/Z$ نشان می‌دهد.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig1_eth_scatter.pdf}
+  \caption{عناصر قطری $\langle E_\alpha|\sigma_1^x|E_\alpha\rangle$ برحسب چگالی انرژی برای $N = 10$ (مثلث‌های نارنجی) و $N = 18$ (نقاط فیروزه‌ای) همراه با منحنی کانونی در $N = 18$ (خط مشکی). (الف) رژیم انتگرال‌پذیر ($h_z = 0$، بخش $k=0, P=+1, p_x=+1$)؛ (ب) رژیم غیرانتگرال‌پذیر ($h_z = 0.8090$، بخش $k=0, P=+1$). نوار سایه‌دار پنجرهٔ مرکزی $|E/(NJ)| \le 0.25$ را نشان می‌دهد.}
+  \label{fig:scatter}
+\end{figure}
+
+در حالت انتگرال‌پذیر (شکل~\ref{fig:scatter}-الف)، با وجود رشد تقریباً نودبرابری بُعد از $D = 44$ در $N = 10$ به $D = 3914$ در $N = 18$، نقاط درون یک نوار پهن و لایه‌ای باقی می‌مانند و بیشینهٔ انحراف در مرکز طیف عملاً ثابت و حدود $0.10$ است. دلیلش آن است که ویژه‌حالت‌های هم‌انرژی می‌توانند مُدهای شبه‌ذرهٔ متفاوتی را اشغال کنند و در نتیجه وضعیت ایستای سامانه به جای آنسامبل گرمایی معمولی با آنسامبل گیبس تعمیم‌یافته (\lr{GGE}) توصیف می‌شود. در مقابل، در حالت غیرانتگرال‌پذیر (شکل~\ref{fig:scatter}-ب)، ابر نقاط از $N = 10$ تا $N = 18$ روی یک منحنی بسیار باریک جمع می‌شود و فقط نزدیک لبه‌های کم‌تراکم طیف ($E/(NJ) > 0.7$) که آنتروپی $S(E)$ کوچک‌تر است، پراکندگی بیشتری باقی می‌ماند.
+
+\subsection{مقیاس‌بندی اندازهٔ متناهی، آمار ترازها و عناصر غیرقطری}
+
+شکل~\ref{fig:scaling}-الف مقیاس‌بندی $\Delta_{\mathrm{adj}} O$ را در پنجرهٔ مرکزی برای هر دو عملگر $\sigma_1^x$ و $\sigma_1^z\sigma_3^z$ نمایش می‌دهد و جدول~\ref{tab:summary} کمیت‌های کلیدی را از $N = 8$ تا $18$ خلاصه می‌کند.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig2_eth_scaling.pdf}
+  \caption{(الف) پراکندگی قطری $\Delta_{\mathrm{adj}} O$ در پنجرهٔ مرکزی $|E/(NJ)| \le 0.25$ برحسب $N$ برای $\sigma_1^x$ و $\sigma_1^z\sigma_3^z$ همراه با راهنمای نمایی $\propto D^{-1/2}$. (ب) میانگین نسبت فاصلهٔ ترازها $\langle r\rangle$ با میلهٔ خطای معیار برای حالت آشوبناک تفکیک‌شده، انتگرال‌پذیر تفکیک‌شده و آشوبناک بدون تفکیک تقارن ($N = 8, 10, 12$).}
+  \label{fig:scaling}
+\end{figure}
+
+در رژیم آشوبناک، پراکندگی هر دو عملگر به‌طور نمایی افت می‌کند و در $N = 14$ تا $18$ موازی خط راهنمای $D^{-1/2}$ پیش می‌رود (شیب لگاریتمی برحسب $D$ در $N = 10$ تا $18$ برای $\sigma_1^z\sigma_3^z$ برابر $-0.46$ و نسبت افت $\sigma_1^x$ در گام $N = 16 \to 18$ برابر $1.78$ در مقایسه با $\sqrt{D_{18}/D_{16}} = 1.85$ است). همچنین بیشینهٔ انحراف قطری از $0.161$ در $N=8$ به $0.070$ در $N=18$ پایین می‌آید که با نسخهٔ قوی \lr{ETH} سازگار است~\cite{kim2014}. در حالت انتگرال‌پذیر، کاهش $\Delta_{\mathrm{adj}}$ کند و فقط توانی است و در $N = 18$ حدود شش برابر بزرگ‌تر از حالت آشوبناک می‌ماند ($0.0440$ در برابر $0.0075$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{نتایج قطری‌سازی دقیق در بخش‌های تفکیک‌شدهٔ آشوبناک (\lr{ch}، بخش $k=0, P=+1$) و انتگرال‌پذیر (\lr{int}، بخش $k=0, P=+1, p_x=+1$). دو ستون پایانی اختلاف میکروکانونی و کانونی در $E/N = 0$ (آشوبناک) و نسبت گاوسی عناصر غیرقطری $\Gamma_{\mathrm{off}} = \langle|O_{\alpha\beta}|^2\rangle/\langle|O_{\alpha\beta}|\rangle^2$ را نشان می‌دهند.}
+  \label{tab:summary}
+  \setlength{\tabcolsep}{4.2pt}
+  \small
+  \begin{tabular}{ccccccc}
+    \toprule
+    $N$ & $D_{\mathrm{ch}} \mid D_{\mathrm{int}}$ & $\langle r\rangle_{\mathrm{ch}}$ & $\langle r\rangle_{\mathrm{int}}$ & $\Delta_{\mathrm{adj}}\sigma_1^x\;(\mathrm{ch}\!\mid\!\mathrm{int})$ & $|\bar{\sigma}_{1,\mathrm{mc}}^x - \sigma_{1,\mathrm{can}}^x|_{0}$ & $\Gamma_{\mathrm{off}}\;(\mathrm{ch}\!\mid\!\mathrm{int})$ \\
+    \midrule
+    $8$  & $30 \mid 18$     & $0.613 \pm 0.057$ & $0.349 \pm 0.093$ & $0.0844 \mid 0.0709$ & $0.0344$ & $1.48 \mid 6.0$ \\
+    $10$ & $78 \mid 44$     & $0.603 \pm 0.044$ & $0.279 \pm 0.071$ & $0.0482 \mid 0.0892$ & $0.0272$ & $1.62 \mid 17.7$ \\
+    $12$ & $224 \mid 122$   & $0.537 \pm 0.021$ & $0.333 \pm 0.042$ & $0.0344 \mid 0.0661$ & $0.0362$ & $1.62 \mid 48.9$ \\
+    $14$ & $687 \mid 362$   & $0.518 \pm 0.013$ & $0.324 \pm 0.022$ & $0.0219 \mid 0.0543$ & $0.0259$ & $1.62 \mid 109$ \\
+    $16$ & $2250 \mid 1162$ & $0.516 \pm 0.008$ & $0.233 \pm 0.012$ & $0.0134 \mid 0.0489$ & $0.0205$ & $1.64 \mid 569$ \\
+    $18$ & $7685 \mid 3914$ & $0.527 \pm 0.004$ & $0.266 \pm 0.007$ & $0.0075 \mid 0.0440$ & $0.0174$ & $1.71 \mid 6673$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+در شکل~\ref{fig:scaling}-ب، مقدار $\langle r\rangle$ در بخش آشوبناک از $N \ge 12$ به \lr{GOE} نزدیک می‌شود و در $N = 18$ برابر $0.5268 \pm 0.0041$ است (درون یک انحراف معیار از $0.5307$). اگر تقارن‌های انتقال و بازتاب تفکیک نشوند (سری خاکستری)، تبهگنی دقیق $E(k) = E(-k)$ در تکانه‌های $k \neq 0, \pi$ بخش بزرگی از فاصله‌های مجاور را صفر می‌کند و $\langle r\rangle$ به حدود $0.068$ افت می‌کند. در حالت انتگرال‌پذیر نیز $\langle r\rangle$ بین $0.23$ و $0.35$ (پایین‌تر از \lr{Poisson} برابر $0.386$) قرار می‌گیرد. بررسی مستقیم طیف نشان می‌دهد حتی پس از تفکیک کامل $(k, P, p_x)$، میان $12\%$ تا $23\%$ فاصله‌های میانی در فرمیون آزاد تبهگنی دقیق دارند (مانند حالت‌های چهارشبه‌ذره‌ای با $k_1+k_2 = \pi$ و $k_3+k_4 = \pi$). عناصر غیرقطری $\sigma_1^x$ در مرکز طیف نیز آزمون مکملی می‌دهند: در حالت آشوبناک، جذر میانگین مربعات غیرقطری با شیب $-0.53$ برحسب $\ln D$ کاهش می‌یابد و نسبت $\Gamma_{\mathrm{off}}$ نزدیک مقدار گاوسی $\pi/2 \approx 1.57$ می‌ماند. در حالت انتگرال‌پذیر، قواعد گزینش فرمیون آزاد بیشتر عناصر غیرقطری را صفر می‌کنند و $\Gamma_{\mathrm{off}}$ به $6673$ می‌رسد.
+
+%====================================================================
+\section{بحث محدودیت‌های اندازهٔ کوچک و نتیجه‌گیری}
+%====================================================================
+
+مقایسهٔ نتایج از $N = 8$ تا $N = 18$ سه محدودیت مشخص را نشان می‌دهد که اندازه‌های کوچک ($N = 8$ و $10$) بر آزمون \lr{ETH} تحمیل می‌کنند:
+
+\textbf{۱. ناهم‌ارزی آنسامبل کانونی و میکروکانونی از مرتبهٔ $O(1/N)$.} آنسامبل کانونی روی پهنه‌ای با واریانس چگالی انرژی $\sigma_e^2 = c_V T^2 / N$ میانگین می‌گیرد؛ از بسط تیلور تابع میکروکانونی $O_{\mathrm{mc}}(e)$ حول $e_0$ نتیجه می‌شود:
+\begin{equation}
+  O_{\mathrm{can}}(e_0) - O_{\mathrm{mc}}(e_0) \approx \frac{1}{2}\, O''_{\mathrm{mc}}(e_0)\,\sigma_e^2 = O\!\left(\frac{1}{N}\right).
+  \label{eq:ensemble}
+\end{equation}
+در $e_0 = 0$ ($\beta = 0$) مقدار کانونی کل فضا دقیقاً صفر است ($\mathrm{Tr}\,\sigma_1^x = 0$)، اما انحنای غیرصفر $O_{\mathrm{mc}}(e)$ یک جابه‌جایی مثبت به اندازهٔ $+0.034$ در $N = 8$ تا $+0.017$ در $N = 18$ ایجاد می‌کند (ستون ششم جدول~\ref{tab:summary} و قرار گرفتن نقاط کمی بالای خط مشکی در شکل~\ref{fig:scatter}-ب). چون این اختلاف فقط مانند $1/N$ کم می‌شود، در $N = 18$ بیش از دو برابر پراکندگی ذاتی ویژه‌حالت‌ها ($\Delta_{\mathrm{adj}} = 0.0075$) است و مقایسهٔ مستقیم با منحنی کانونی می‌تواند افت نمایی واقعی \lr{ETH} را پنهان کند.
+
+\textbf{۲. نویز آماری و رژیم پیشامجانبی در $N = 8$ و $10$.} پس از تفکیک تقارن‌ها، بُعد بخش $(k=0, P=+1)$ در $N = 8$ فقط $D = 30$ و در $N = 10$ برابر $D = 78$ است. در این ابعاد، پنجرهٔ مرکزی تنها $8$ تا $27$ حالت دارد، $\langle r\rangle$ با خطای زیاد بالاتر از \lr{GOE} می‌ایستد ($0.613 \pm 0.057$ در $N = 8$) و حتی در $N = 8$ مقدار $\Delta_{\mathrm{adj}}\sigma_1^x$ در حالت آشوبناک ($0.084$) کمی از حالت انتگرال‌پذیر ($0.071$) بیشتر است. تنها از $N \ge 12$ ($D \ge 224$) به بعد، تفاوت مقیاس‌بندی نمایی و توانی و همگرایی به \lr{GOE} قطعی می‌شود.
+
+\textbf{۳. اثرات لبه‌های طیف و حساسیت به تفکیک تقارن.} در زنجیره‌های کوتاه، سهم زیادی از ترازها نزدیک لبه‌های کم‌تراکم طیف قرار دارند که آنتروپی $S(E)$ کوچک است و همگرایی \lr{ETH} دیرتر رخ می‌دهد (حتی در $N = 18$ در $E/(NJ) > 0.7$ هنوز نقاط دورافتاده دیده می‌شود). از سوی دیگر، رشد نمایی فضای هیلبرت ($2^N$) قطری‌سازی کامل را محدود می‌کند و غفلت از حتی یک تقارن گسسته، آزمون‌های طیفی را کاملاً مخدوش می‌کند.
+
+نتایج زنجیرهٔ \lr{Ising} با میدان مختلط نشان می‌دهند گرمایی شدن یک سامانهٔ کوانتومی منزوی بدون تماس با مخزن بیرونی، از ساختار آشوبناک تک‌تک ویژه‌حالت‌ها و افت نمایی ($D^{-1/2}$) پراکندگی قطری و غیرقطری برمی‌آید. برای آزمون معتبر این رفتار در ابعاد متناهی، تفکیک کامل تقارن‌ها و استفاده از معیارهای مستقل از انحراف $O(1/N)$ آنسامبل کانونی ضروری است.
+
+%====================================================================
+\section*{گزارش استفاده از هوش مصنوعی}
+%====================================================================
+{\small
+در تهیهٔ این گزارش از ابزار \lr{Gemini} برای ویرایش نگارشی متن فارسی، تنظیم جزئیات قالب \lr{LaTeX} و نمودارهای \lr{Matplotlib} و همچنین راستی‌آزمایی مجدد رابطه‌ها و مشخصات مراجع استفاده شده است. طراحی مدل، تفکیک زیرفضاهای تقارن، اجرای کدهای قطری‌سازی دقیق، استخراج نمودارها و تحلیل فیزیکی نتایج توسط نویسنده انجام و با آزمون‌های دقیق ($N=8$ و جواب تحلیلی \lr{Jordan--Wigner}) و منابع علمی بررسی و تأیید شده است.
+}
+
+%====================================================================
+% فهرست مراجع
+%====================================================================
+\begin{thebibliography}{9}
+  \footnotesize
+  \setlength{\itemsep}{1.5pt}
+  \bibitem{dalessio2016}
+  \lr{L. D'Alessio, Y. Kafri, A. Polkovnikov, and M. Rigol, ``From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics,'' \textit{Adv. Phys.} \textbf{65}, 239 (2016).}
+
+  \bibitem{deutsch1991}
+  \lr{J. M. Deutsch, ``Quantum statistical mechanics in a closed system,'' \textit{Phys. Rev. A} \textbf{43}, 2046 (1991).}
+
+  \bibitem{srednicki1994}
+  \lr{M. Srednicki, ``Chaos and quantum thermalization,'' \textit{Phys. Rev. E} \textbf{50}, 888 (1994).}
+
+  \bibitem{rigol2008}
+  \lr{M. Rigol, V. Dunjko, and M. Olshanii, ``Thermalization and its mechanism for generic isolated quantum systems,'' \textit{Nature} \textbf{452}, 854 (2008).}
+
+  \bibitem{kim2014}
+  \lr{H. Kim, T. N. Ikeda, and D. A. Huse, ``Testing whether all eigenstates obey the eigenstate thermalization hypothesis,'' \textit{Phys. Rev. E} \textbf{90}, 052105 (2014).}
+
+  \bibitem{atas2013}
+  \lr{Y. Y. Atas, E. Bogomolny, O. Giraud, and G. Roux, ``The Distribution of the Ratio of Consecutive Level Spacings in Random Matrix Ensembles,'' \textit{Phys. Rev. Lett.} \textbf{110}, 084101 (2013).}
+\end{thebibliography}
+
+\end{document}
