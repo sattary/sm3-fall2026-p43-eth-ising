@@ -1,0 +1,199 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mlmodern}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+% Exact palette shared with the data figures
+\definecolor{Teal}{HTML}{0F6B68}
+\definecolor{TealPale}{HTML}{EEF6F5}
+\definecolor{Blue}{HTML}{0072B2}
+\definecolor{BluePale}{HTML}{F0F5FA}
+\definecolor{Verm}{HTML}{D55E00}
+\definecolor{VermPale}{HTML}{FDF3EC}
+\definecolor{Gold}{HTML}{A6761D}
+\definecolor{GoldPale}{HTML}{FBF7EE}
+\definecolor{Ink}{HTML}{1A1A1A}
+\definecolor{Muted}{HTML}{555555}
+\definecolor{Border}{HTML}{B8C4C4}
+
+\tikzset{
+  stage/.style={
+    draw, rounded corners=2.4pt, line width=0.65pt,
+    minimum height=4.28cm, anchor=north west, inner sep=0pt
+  },
+  headerband/.style={
+    rounded corners=2.1pt, minimum height=0.42cm, inner sep=0pt,
+    anchor=north west
+  },
+  titlestyle/.style={font=\scriptsize\bfseries, inner sep=0pt},
+  bodytext/.style={font=\scriptsize, align=center, inner sep=0pt, text=Ink},
+  card/.style={
+    draw, rounded corners=2.4pt, line width=0.7pt,
+    minimum width=4.35cm, minimum height=1.775cm,
+    anchor=north west, inner sep=0pt
+  },
+  arrowstyle/.style={
+    -{Stealth[length=4.5pt,width=3.2pt]}, line width=0.8pt
+  },
+  fieldarrow/.style={
+    -{Stealth[length=3.4pt,width=2.4pt]}, line width=0.65pt, draw=Ink!75
+  },
+  spinarrow/.style={
+    -{Stealth[length=2.4pt,width=1.8pt]}, line width=0.6pt, draw=Ink!80
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+  % ============================ Stage 1 ============================
+  \node[stage, fill=BluePale, draw=Blue!60, minimum width=3.75cm] (s1) at (0,0) {};
+  \node[headerband, fill=Blue!12, minimum width=3.69cm] at (0.03,-0.05) {};
+  \node[titlestyle, text=Blue!45!black] at (1.875,-0.26) {1. Model \& Symmetries};
+
+  % Six-site periodic spin ring
+  \def\cxA{1.875}
+  \def\cyA{-1.70}
+  \draw[Blue!75, line width=0.75pt] (\cxA,\cyA) circle[radius=0.62cm];
+
+  \foreach \ang/\dir in {90/1, 30/0, 330/1, 270/0, 210/1, 150/0} {%
+    \coordinate (nd) at ($(\cxA,\cyA)+(\ang:0.62)$);
+    \filldraw[fill=Blue, draw=BluePale, line width=0.5pt] (nd) circle[radius=1.5pt];
+    \coordinate (sp) at ($(\cxA,\cyA)+(\ang:0.40)$);
+    \ifnum\dir=1
+      \draw[spinarrow] ($(sp)+(0,-0.09)$) -- ($(sp)+(0,0.09)$);
+    \else
+      \draw[spinarrow] ($(sp)+(0,0.09)$) -- ($(sp)+(0,-0.09)$);
+    \fi
+  }
+
+  % Coupling label on the upper-right bond
+  \node[fill=BluePale, inner sep=0.6pt, font=\scriptsize, text=Ink]
+    at ($(\cxA,\cyA)+(60:0.537)$) {$J$};
+
+  % External fields
+  \draw[fieldarrow] ($(\cxA,\cyA)+(-1.14,0.12)$) -- ($(\cxA,\cyA)+(-0.80,0.12)$);
+  \node[font=\scriptsize, text=Ink, inner sep=0pt]
+    at ($(\cxA,\cyA)+(-0.97,0.31)$) {$h_x$};
+
+  \draw[fieldarrow] ($(\cxA,\cyA)+(0.98,-0.27)$) -- ($(\cxA,\cyA)+(0.98,0.27)$);
+  \node[font=\scriptsize, text=Ink, inner sep=0pt, anchor=west]
+    at ($(\cxA,\cyA)+(1.16,0)$) {$h_z$};
+
+  % Hamiltonian and symmetries
+  \node[bodytext] at (\cxA,-3.16) {%
+    $H = \sum_j \bigl( J\sigma_j^z\sigma_{j+1}^z$\\[0.8pt]
+    $\qquad + h_x\sigma_j^x + h_z\sigma_j^z \bigr)$\\[2.2pt]
+    $T,\, P$ (all $h_z$), $\Pi_x$ ($h_z=0$)};
+
+  % ============================ Stage 2 ============================
+  \node[stage, fill=TealPale, draw=Teal!60, minimum width=4.00cm] (s2) at (4.21,0) {};
+  \node[headerband, fill=Teal!10, minimum width=3.94cm] at (4.24,-0.05) {};
+  \node[titlestyle, text=Teal!50!black] at (6.21,-0.26) {2. Symmetry-Resolved ED};
+
+  % Block-diagonal matrix schematic
+  \def\cxB{6.21}
+  \def\cyB{-1.655}
+  \filldraw[fill=white, draw=Border, line width=0.55pt]
+    (\cxB-0.625,\cyB+0.625) rectangle (\cxB+0.625,\cyB-0.625);
+
+  % Four diagonal square blocks
+  \foreach \i in {0,1,2,3} {%
+    \pgfmathsetmacro{\bx}{\cxB-0.625+0.036+\i*(0.275+0.026)}
+    \pgfmathsetmacro{\by}{\cyB+0.625-0.036-\i*(0.275+0.026)}
+    \ifnum\i=0
+      \filldraw[fill=Teal, draw=Teal!80!black, line width=0.35pt]
+        (\bx,\by) rectangle ++(0.275,-0.275);
+      \node[font=\scriptsize, text=white, inner sep=0pt]
+        at (\bx+0.1375,\by-0.1375) {$D$};
+    \else
+      \filldraw[fill=Ink!7, draw=Ink!20, line width=0.35pt]
+        (\bx,\by) rectangle ++(0.275,-0.275);
+    \fi
+  }
+
+  % Bracket callout for the symmetry sector of the top-left block
+  \draw[Teal!70, line width=0.45pt]
+    (\cxB-0.589,-0.972) -- (\cxB-0.589,-1.012)
+    -- (\cxB-0.314,-1.012) -- (\cxB-0.314,-0.972);
+  \draw[Teal!70, line width=0.45pt]
+    (\cxB-0.4515,-0.955) -- (\cxB-0.4515,-0.880);
+  \node[font=\tiny, text=Teal!60!black, inner sep=0pt]
+    at (\cxB,-0.795) {$k=0,\,P=+1$};
+
+  % ED sizes and verification
+  \node[bodytext] at (\cxB,-3.20) {%
+    $N = 8, 10, \dots, 18$\\[1.0pt]
+    $2^{18} \to D = 7685 \mid 3914$\\[1.0pt]
+    \textcolor{Teal!55!black}{Verified at $N=8$ ($<10^{-12}$)}};
+
+  % ============================ Stage 3 ============================
+  \def\cxC{10.845}
+  \node[font=\footnotesize\bfseries, text=Ink, inner sep=0pt]
+    at (\cxC,-0.26) {3. ETH \& Spectral Tests};
+
+  % Top comparison card: chaotic
+  \node[card, fill=TealPale, draw=Teal] (c3t) at (8.67,-0.57) {};
+  \node[font=\scriptsize, align=center, text=Ink, inner sep=0pt]
+    at (\cxC,-1.4575) {%
+      \textbf{\color{Teal}Chaotic} ($h_z = 0.8090$)\\[2.0pt]
+      $\Delta_{\mathrm{adj}}O \propto D^{-1/2}$ ($\sigma_1^x, \sigma_1^z\sigma_3^z$)\\[2.0pt]
+      $\langle r\rangle \to 0.527$ (GOE), $\Gamma_{\mathrm{off}} \approx \pi/2$};
+
+  % Bottom comparison card: integrable
+  \node[card, fill=VermPale, draw=Verm] (c3b) at (8.67,-2.505) {};
+  \node[font=\scriptsize, align=center, text=Ink, inner sep=0pt]
+    at (\cxC,-3.3925) {%
+      \textbf{\color{Verm}Integrable} ($h_z = 0$, $p_x=+1$)\\[0.8pt]
+      Broad GGE ribbon,\\[0.8pt]
+      power-law decay\\[1.2pt]
+      $\langle r\rangle \approx 0.27$, $\Gamma_{\mathrm{off}} = 6673$};
+
+  % ============================ Stage 4 ============================
+  \node[stage, fill=GoldPale, draw=Gold!75, minimum width=3.90cm] (s4) at (13.48,0) {};
+  \node[headerband, fill=Gold!12, minimum width=3.84cm] at (13.51,-0.05) {};
+  \node[titlestyle, text=Gold!45!black] at (15.43,-0.26) {4. Small-$N$ Limits};
+
+  \def\rowX{13.70}
+  \node[anchor=west, align=left, font=\scriptsize, inner sep=0pt, text=Ink]
+    at (\rowX,-1.44) {%
+      \textbf{\color{Gold!55!black}1.} $O(1/N)$ canonical shift\\[1.2pt]
+      \textcolor{Muted}{($0.034 \to 0.017$ at $E=0$)}};
+
+  \node[anchor=west, align=left, font=\scriptsize, inner sep=0pt, text=Ink]
+    at (\rowX,-2.38) {%
+      \textbf{\color{Gold!55!black}2.} Pre-asymptotic ($N \le 10$)\\[1.2pt]
+      \textcolor{Muted}{($D \le 78$, noisy $\langle r\rangle$)}};
+
+  \node[anchor=west, align=left, font=\scriptsize, inner sep=0pt, text=Ink]
+    at (\rowX,-3.32) {%
+      \textbf{\color{Gold!55!black}3.} Band edges \& mixing\\[1.2pt]
+      \textcolor{Muted}{($\langle r\rangle_{\mathrm{unres}} \approx 0.068$)}};
+
+  % Subtle row separators
+  \draw[Gold!30, line width=0.4pt] (13.70,-1.90) -- (17.16,-1.90);
+  \draw[Gold!30, line width=0.4pt] (13.70,-2.84) -- (17.16,-2.84);
+
+  % ============================ Flow arrows ============================
+  % Stage 1 -> Stage 2 (straight, aligned with the comparison-card midpoint)
+  \draw[arrowstyle, draw=Ink!75] (3.75,-2.425) -- (4.21,-2.425);
+
+  % Stage 2 -> Stage 3 (symmetric split to both cards)
+  \draw[arrowstyle, draw=Teal]
+    (8.21,-2.425) .. controls +(0.22,0) and +(-0.22,0) .. (8.67,-1.4575);
+  \draw[arrowstyle, draw=Verm]
+    (8.21,-2.425) .. controls +(0.22,0) and +(-0.22,0) .. (8.67,-3.3925);
+
+  % Stage 3 -> Stage 4 (two branches merging into one crisp arrow)
+  \coordinate (merge) at (13.26,-2.425);
+  \draw[line width=0.8pt, draw=Teal]
+    (13.02,-1.4575) .. controls +(0.14,0) and +(-0.11,0) .. (merge);
+  \draw[line width=0.8pt, draw=Verm]
+    (13.02,-3.3925) .. controls +(0.14,0) and +(-0.11,0) .. (merge);
+  \fill[Ink!75] (merge) circle[radius=0.7pt];
+  \draw[arrowstyle, draw=Ink!75] (merge) -- (13.48,-2.425);
+
+\end{tikzpicture}
+\end{document}
