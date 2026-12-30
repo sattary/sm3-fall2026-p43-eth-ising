@@ -2,10 +2,10 @@
 \documentclass[10pt,a4paper]{article}
 
 \usepackage[
-  top=1.75cm,
-  bottom=1.80cm,
-  left=1.9cm,
-  right=1.9cm
+  top=2.0cm,
+  bottom=2.05cm,
+  left=2.0cm,
+  right=2.0cm
 ]{geometry}
 
 \usepackage{amsmath,amssymb,bm}
@@ -16,6 +16,7 @@
 \usepackage[many]{tcolorbox}
 \usepackage{titlesec}
 \usepackage{needspace}
+\usepackage{placeins}
 \usepackage{lastpage}
 \usepackage{hyperref}
 \usepackage{mlmodern}
@@ -28,19 +29,20 @@
 \definecolor{CourseGoldPale}{HTML}{FDF8EE}
 \definecolor{CourseGray}{HTML}{5E6B69}
 \definecolor{CourseInk}{HTML}{222E2D}
+\definecolor{LinkBlue}{HTML}{1557B0}
 
 \hypersetup{
   colorlinks=true,
   linkcolor=CourseTeal,
   citecolor=CourseTeal,
-  urlcolor=CourseTeal,
-  pdftitle={Eigenstate Thermalization in the 1D Mixed-Field Ising Chain},
+  urlcolor=LinkBlue,
+  pdftitle={Thermalization of Closed Quantum Systems},
   pdfauthor={Reza Sattary}
 }
 
-\linespread{1.05}
+\linespread{1.08}
 \setlength{\emergencystretch}{2.5em}
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0.42em}
 \setlength{\parindent}{0pt}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
@@ -55,8 +57,8 @@
   {\thesection.}{0.55em}{}
   [\vspace{-0.45em}\textcolor{CourseTeal!35}{\rule{\linewidth}{0.5pt}}\nopagebreak]
 
-\titlespacing*{\section}{0pt}{0.90em}{0.32em}
-\titlespacing*{\subsection}{0pt}{0.65em}{0.18em}
+\titlespacing*{\section}{0pt}{0.65em}{0.25em}
+\titlespacing*{\subsection}{0pt}{0.50em}{0.15em}
 
 \titleformat{\subsection}
   {\normalsize\bfseries\color{CourseInk}}
@@ -66,7 +68,7 @@
   font=small,
   labelfont={bf,color=CourseTealDark},
   margin=0.3cm,
-  skip=4pt
+  skip=3pt
 }
 
 \newtcolorbox{abstractbox}{
@@ -80,7 +82,7 @@
 }
 
 \newcommand{\projectcode}{P43}
-\newcommand{\papertitle}{Eigenstate Thermalization in the 1D Mixed-Field Ising Chain}
+\newcommand{\papertitle}{Thermalization of Closed Quantum Systems}
 \newcommand{\studentname}{Reza Sattary}
 \newcommand{\studentid}{14041507}
 \newcommand{\studentemail}{sattary@iasbs.ac.ir}
@@ -117,49 +119,44 @@
 \noindent\textcolor{CourseTeal}{\rule{\linewidth}{0.9pt}}
 
 \begin{center}
-  \vspace{2.0mm}
   {\Large\bfseries\color{CourseTealDark}\papertitle\par}
-  \vspace{1.8mm}
-  {\normalsize\bfseries\color{CourseInk}\studentname}\\[0.6mm]
-  {\small\color{CourseGray}Student ID: \studentid\quad\textbar\quad Email: \studentemail}
+  \vspace{1.0mm}
+  {\normalsize\color{CourseInk}Eigenstate Thermalization in the 1D Mixed-Field Ising Chain\par}
+  \vspace{1.6mm}
+  {\normalsize\bfseries\color{CourseInk}\studentname}\\[0.5mm]
+  {\small\color{CourseGray}Student ID: \studentid\quad\textbar\quad Email: \studentemail}\\[0.4mm]
+  {\small\color{CourseGray}GitHub: \href{https://github.com/sattary}{github.com/sattary}\quad\textbar\quad Project: \href{https://github.com/sattary/sm3-fall2026-p43-eth-ising}{sm3-fall2026-p43-eth-ising}}
 \end{center}
 
 \begin{abstractbox}
   \small
   \textbf{\color{CourseTealDark}Abstract.}\enspace
-  This report examines thermalization in an isolated quantum spin chain within the eigenstate thermalization hypothesis (ETH). We diagonalize the one-dimensional mixed-field Ising model exactly in resolved symmetry sectors for chains of 8 to 18 sites and compare the integrable regime at zero longitudinal field with the chaotic regime at longitudinal field 0.8090. For the local observables $\sigma_1^x$ and $\sigma_1^z\sigma_3^z$, diagonal fluctuations in the central energy window of the chaotic case decay exponentially with the inverse square root of the Hilbert-space dimension, and the mean level spacing ratio approaches the GOE value 0.527. The integrable case retains broad scatter of order unity. We also quantify how statistical noise, pre-asymptotic behavior, and a canonical shift of order $N^{-1}$ restrict the ETH test at the smallest sizes.
+  Isolated quantum systems stay pure under unitary evolution, yet local observables still relax to thermal values when the eigenstate thermalization hypothesis (ETH) holds. We diagonalize the periodic one-dimensional mixed-field Ising chain for 8 to 18 sites in resolved symmetry sectors, comparing the integrable transverse-field limit against the chaotic mixed-field regime for two local spin observables. In the chaotic regime, diagonal scatter falls with the inverse square root of the sector dimension and the bulk spacing ratio approaches the GOE value 0.527, while at 8 and 10 sites statistical noise and a finite-size ensemble shift obscure ETH.
 \end{abstractbox}
 
-\section{Introduction and Problem Statement}
+\section{Introduction and problem statement}
 
-In equilibrium statistical mechanics we usually assume that a system in contact with a large heat bath settles into the canonical distribution. An isolated many-body quantum system instead evolves unitarily from a pure initial state $|\psi(0)\rangle$, which raises the question of how local observables can show thermal behavior at long times. Unitary evolution preserves purity, the total von Neumann entropy remains zero, and each energy eigenstate keeps a fixed weight in the expansion of the state. The full system therefore never becomes a thermal mixed state, and thermalization is meaningful only for subsystems or local operators. In this setting the remainder of the system acts as an effective heat bath for the local region \cite[Sec.~4.1]{dalessio2016}.
-
-The resolution of this paradox rests on the eigenstate thermalization hypothesis (ETH), proposed by Deutsch \cite{deutsch1991} and Srednicki \cite{srednicki1994} and tested numerically in lattice models by Rigol and coworkers \cite{rigol2008}. In a nonintegrable chaotic system, thermal properties are already encoded in individual energy eigenstates: the expectation value of a local operator varies smoothly with energy and agrees with the microcanonical average at that energy. Integrable systems do not obey this behavior because they possess a macroscopic number of local conserved quantities, so eigenstates with nearly the same energy can carry different local expectation values.
-
-This project combines symmetry-resolved exact diagonalization with quantitative diagnostics for both regimes of the mixed-field Ising chain. Figure~\ref{fig:roadmap} summarizes the four stages of the calculation, from the lattice model and its discrete symmetries through exact diagonalization in invariant subspaces, the comparison of chaotic and integrable ETH and spectral tests, and finally an assessment of finite-size limits. We track two local observables, $\sigma_1^x$ and $\sigma_1^z\sigma_3^z$, over chains of 8 to 18 sites and examine the canonical, microcanonical, and eigenstate descriptions on the same footing.
+An isolated quantum system evolves unitarily from a pure initial state, so its total von Neumann entropy stays zero and energy eigenstate weights never change; thermalization can therefore hold only for local observables, with the rest of the chain acting as an effective bath \cite[Sec.~4.1]{dalessio2016}. The eigenstate thermalization hypothesis (ETH) \cite{deutsch1991,srednicki1994,rigol2008} resolves this puzzle by stating that individual eigenstates of a chaotic Hamiltonian already carry thermal expectation values that vary smoothly with energy. Integrable systems break this pattern because an extensive set of local conserved charges lets nearby eigenstates hold distinct local values. We test this contrast in the mixed-field Ising chain from 8 to 18 sites following the workflow in Fig.~\ref{fig:roadmap}.
 
 \begin{figure}[htb]
   \centering
   \includegraphics[width=0.98\linewidth]{figures/fig1_roadmap.pdf}
-  \caption{Workflow of the numerical study. The first stage defines the mixed-field Ising chain and its discrete symmetries; the second constructs blocked Hamiltonians in resolved symmetry sectors and verifies the implementation against full diagonalization; the third compares diagonal scatter, level statistics, and off-diagonal matrix elements between the chaotic and integrable regimes; the fourth identifies the finite-size effects that constrain an ETH test in short chains.}
+  \caption{Workflow for the mixed-field Ising chain study. Stage one defines the chain and its symmetries, stage two builds Hamiltonians in resolved sectors and checks them against full diagonalization, stage three compares diagonal scatter, level statistics, and off-diagonal elements in both regimes, and stage four identifies finite-size effects that constrain an ETH test in short chains.}
   \label{fig:roadmap}
 \end{figure}
 
-\section{Model, Symmetries, and Theoretical Framework of ETH}
+\section{Model, assumptions, and theoretical framework of ETH}
 
-We study the one-dimensional spin-1/2 Ising chain with $N$ sites and periodic boundary conditions, shown in the first stage of Fig.~\ref{fig:roadmap}. The Hamiltonian reads
+We study a periodic spin-1/2 Ising chain in dimensionless units with unit coupling and Boltzmann constant:
 \begin{equation}
-  H = \sum_{j=1}^{N} \bigl( J\,\sigma_j^z \sigma_{j+1}^z + h_x\,\sigma_j^x + h_z\,\sigma_j^z \bigr),
-  \qquad \sigma_{N+1}^\mu \equiv \sigma_1^\mu,
+  H = \sum_{j=1}^{N} \bigl( J\,\sigma_j^z \sigma_{j+1}^z + h_x\,\sigma_j^x + h_z\,\sigma_j^z \bigr), \qquad \sigma_{N+1}^\mu \equiv \sigma_1^\mu.
   \label{eq:hamiltonian}
 \end{equation}
-where $\sigma_j^{x,z}$ are Pauli matrices on site $j$. We work in dimensionless units with unit coupling and unit Boltzmann constant, keep the transverse field $h_x$ fixed at 0.9045, and compare two values of the longitudinal field $h_z$. At zero longitudinal field the model is integrable: a Jordan-Wigner transformation maps it onto free fermions with $N$ independent conserved quasiparticle occupation numbers. At longitudinal field 0.8090, the standard point studied by Kim, Ikeda, and Huse \cite{kim2014}, the field breaks the free-fermion structure strongly and leaves energy as the only local conserved quantity.
+Keeping the transverse field fixed at 0.9045, we compare two regimes: at zero longitudinal field the chain maps via Jordan-Wigner to free fermions with an extensive set of conserved modes, whereas at longitudinal field 0.8090 it becomes strongly chaotic with energy as the only local conserved quantity \cite{kim2014}.
 
-A correct ETH test and a meaningful level-statistics analysis require resolution of all discrete symmetries, since mixing unrelated symmetry sectors produces artificial scatter and obscures level repulsion \cite[Sec.~3.1]{dalessio2016}. The Hamiltonian in Eq.~\eqref{eq:hamiltonian} is invariant under spatial translation $T$ and spatial reflection $P$ in both regimes. Translation organizes eigenstates by momentum, and reflection assigns parity to momentum states that map onto themselves under momentum reversal. At zero longitudinal field, the global spin flip $\Pi_x$, which acts through the product of $\sigma_j^x$ over all sites, commutes with $H$, $T$, and $P$ and adds a two-valued spin-reversal quantum number. A nonzero longitudinal field breaks $\Pi_x$. We therefore work in the zero-momentum, even-parity sector for the chaotic case and in the zero-momentum, even-parity, even-spin-reversal sector for the integrable case.
+Testing ETH cleanly requires resolving every discrete symmetry first, because mixed sectors inject artificial scatter and hide level repulsion \cite[Sec.~3.1]{dalessio2016}. Both regimes respect spatial translation and reflection, and zero longitudinal field adds global spin flip; we therefore restrict the chaotic chain to zero momentum and even reflection parity, and add even spin-flip parity in the integrable chain. Because single-site longitudinal magnetization is odd under spin flip and vanishes on every integrable eigenstate, we track two symmetry-even local observables: transverse magnetization $\sigma_1^x$ and the next-nearest-neighbor correlator $\sigma_1^z\sigma_3^z$, which does not appear in the Hamiltonian. Translation symmetry makes each local expectation value identical to its average along the chain.
 
-Operator $\sigma_1^z$ is odd under $\Pi_x$, so its diagonal element vanishes identically in every eigenstate with definite spin-reversal parity at zero longitudinal field; it cannot serve as a diagnostic in that sector. We instead choose two local observables that are even under $\Pi_x$, $T$, and $P$: the single-site transverse magnetization $\sigma_1^x$ and the second-neighbor correlator $\sigma_1^z\sigma_3^z$. The correlator does not appear in the Hamiltonian of Eq.~\eqref{eq:hamiltonian}, so its smooth energy dependence cannot come from a trivial linear combination of Hamiltonian terms. In the zero-momentum sector, translation invariance also makes the single-site expectation value equal to the spatial average along the chain.
-
-According to the ETH ansatz of Srednicki \cite{srednicki1994} and the review in \cite[Sec.~4.2, Eq.~(62)]{dalessio2016}, the matrix elements of a local operator $\hat{O}$ in the energy eigenbasis take the form
+Under ETH \cite{srednicki1994} and \cite[Sec.~4.2, Eq.~(62)]{dalessio2016}, local operator matrix elements in the energy eigenbasis take the form
 \begin{equation}
 \begin{aligned}
   O_{\alpha\beta} &\equiv \langle E_\alpha | \hat{O} | E_\beta \rangle = O(\bar{E})\,\delta_{\alpha\beta} + e^{-S(\bar{E})/2}\, f_O(\bar{E}, \omega)\, R_{\alpha\beta}, \\
@@ -167,54 +164,49 @@ According to the ETH ansatz of Srednicki \cite{srednicki1994} and the review in 
 \end{aligned}
 \label{eq:eth}
 \end{equation}
-where $S(\bar{E})$ is the thermodynamic entropy and $O(\bar{E})$ and $f_O(\bar{E},\omega)$ are smooth functions. The fluctuating factor $R_{\alpha\beta}$ is a real random variable of mean zero and unit variance; in the presence of time-reversal symmetry its diagonal elements have twice the variance of the off-diagonal ones \cite[Sec.~2.2.2, Eqs.~(18)--(20)]{dalessio2016}. For an initial state with a narrow energy distribution around $E_0$, the smooth diagonal term makes the long-time average equal the microcanonical expectation value, while the second term suppresses temporal fluctuations exponentially with the entropy.
+where the diagonal term and the off-diagonal envelope vary smoothly with mean energy and energy difference, while the fluctuating factor has zero mean and unit variance (twice as large on the diagonal under time-reversal symmetry \cite[Sec.~2.2.2, Eqs.~(18)--(20)]{dalessio2016}). A smooth diagonal curve forces long-time averages of narrow-energy states to match the microcanonical value, and the entropy prefactor suppresses temporal fluctuations exponentially with system size.
 
-\section{Numerical Method and Results}
+\section{Numerical method and results}
 
-\subsection{Exact Diagonalization in Symmetric Subspaces and Diagnostics}
+\subsection{Symmetry-reduced diagonalization and diagnostics}
 
-In the trivial representation of the symmetry group, each computational spin configuration belongs to a unique orbit with a representative state and an orbit size. The normalized sum over each orbit forms an orthonormal basis of the invariant subspace, and matrix elements of invariant operators follow from the square root of the orbit-size ratio evaluated on the representatives. The symmetry group has order $2N$ at nonzero longitudinal field and order $4N$ at zero field. This reduction lowers the matrix dimension at 18 sites from the full 262,144-state space to dimension 7685 in the chaotic sector and 3914 in the integrable sector, so full diagonalization with \textsf{SciPy} takes less than half a minute. We validated the implementation at 8 sites by comparing all eigenvalues and the diagonal elements of $\sigma_1^x$ and $\sigma_1^z\sigma_3^z$ with diagonalization of the full 256-state space; the discrepancy stays below $10^{-12}$. At zero longitudinal field the ground-state energy, $-9.7933072854$, matches the analytic Jordan-Wigner result to 12 digits.
-
-To quantify ETH independently of ensemble choice and smoothing-window width, we use the mean adjacent-state difference introduced by Kim, Ikeda, and Huse \cite{kim2014} in the central energy-density window between $-0.25$ and $0.25$ and the ratio of consecutive level spacings in the middle half of the spectrum, after removing the lowest and highest quarters. We also compare diagonal elements with the canonical thermal average and test off-diagonal Gaussianity through the ratio $\Gamma_{\mathrm{off}}$. The four diagnostics are
+Working in normalized symmetry orbits shrinks the 18-site matrix from 262,144 states to 7685 in the chaotic sector and 3914 in the integrable sector. At 8 sites, every eigenvalue and diagonal expectation value matches full brute-force diagonalization to twelve digits, and the integrable ground energy ($-9.7933072854$) agrees with the exact Jordan-Wigner solution to the same precision. To measure thermalization without choosing an ensemble or smoothing width, we evaluate four diagnostics: the mean jump between adjacent eigenstates \cite{kim2014} inside the central energy-density window from $-0.25$ to 0.25, the consecutive level-spacing ratio in the middle half of the spectrum, the canonical thermal curve, and the off-diagonal Gaussian ratio:
 \begin{equation}
 \begin{aligned}
-  \Delta_{\mathrm{adj}} O &= \frac{1}{N_W - 1}\sum_{\alpha \in W} \bigl|O_{\alpha+1,\alpha+1} - O_{\alpha\alpha}\bigr|, \\
-  r_n &= \frac{\min(\delta_n, \delta_{n+1})}{\max(\delta_n, \delta_{n+1})}, \qquad \delta_n = E_{n+1} - E_n, \\
-  \langle \hat{O}\rangle_{\mathrm{can}} &= \frac{\mathrm{Tr}(\hat{O} e^{-\beta H})}{Z}, \qquad \Gamma_{\mathrm{off}} = \frac{\langle |O_{\alpha\beta}|^2\rangle}{\langle |O_{\alpha\beta}|\rangle^2},
+  \Delta_{\mathrm{adj}} O &= \frac{1}{N_W - 1}\sum_{\alpha \in W} \bigl|O_{\alpha+1,\alpha+1} - O_{\alpha\alpha}\bigr|, &
+  r_n &= \frac{\min(\delta_n, \delta_{n+1})}{\max(\delta_n, \delta_{n+1})}, \\
+  \langle \hat{O} \rangle_{\mathrm{can}} &= \frac{\mathrm{Tr}(\hat{O} e^{-\beta H})}{Z}, &
+  \Gamma_{\mathrm{off}} &= \frac{\langle |O_{\alpha\beta}|^2 \rangle}{\langle |O_{\alpha\beta}| \rangle^2},
 \end{aligned}
 \label{eq:metrics}
 \end{equation}
-where $N_W$ counts the states in the central window and $Z$ is the canonical partition function. The mean spacing ratio $\langle r\rangle$ separates chaos from integrability without unfolding the spectrum; in the large-size limit the GOE value is 0.5307 and the Poisson value is 0.3863 \cite{atas2013}.
+Here the window contains the central eigenstates, adjacent spacings enter the ratio without spectral unfolding, and the partition function normalizes the canonical trace. In large systems, the mean spacing ratio approaches 0.5307 for chaotic GOE levels and 0.3863 for integrable Poisson levels \cite{atas2013}.
 
-\subsection{Scatter of Diagonal Elements and Comparison with the Canonical Ensemble}
+\subsection{Diagonal scatter and ensemble comparison}
 
-Figure~\ref{fig:scatter} presents the diagonal matrix elements of $\sigma_1^x$ as a function of energy density for chains of 10 and 18 sites, together with the canonical thermal curve at 18 sites. Panel (a) shows the integrable sector and panel (b) the chaotic sector, with the central window shaded and a magnified inset around the region near zero energy density.
+As the chain grows, chaotic eigenstates collapse onto a single smooth thermal curve while integrable eigenstates stay spread across a broad layered band (Fig.~\ref{fig:scatter}). Even though the integrable sector expands nearly ninetyfold from 44 states at 10 sites to 3914 states at 18 sites, its central spread stays near 0.10 because eigenstates at the same energy occupy different quasiparticle modes and relax to a generalized Gibbs ensemble \cite[Sec.~8.1, Eq.~(266)]{dalessio2016}. In the chaotic chain, the point cloud narrows sharply onto one curve, leaving visible scatter only near the dilute band edges where the entropy is small, along with a subtle upward shift above the black canonical curve that we trace to finite-size ensemble differences in Section 4.
 
 \begin{figure}[htb]
   \centering
-  \includegraphics[width=0.88\linewidth]{figures/fig1_eth_scatter.pdf}
-  \caption{Diagonal elements of $\sigma_1^x$ versus energy density for chains of 10 sites (orange triangles) and 18 sites (turquoise points), with the canonical curve at 18 sites (black line). (a) Integrable regime at zero longitudinal field in the sector with zero momentum, even reflection parity, and even spin-reversal parity. (b) Chaotic regime at longitudinal field 0.8090 in the sector with zero momentum and even reflection parity. The shaded band marks the central energy-density window between $-0.25$ and $0.25$, and the inset at the lower right of each panel magnifies the region between $-0.12$ and $0.12$.}
+  \includegraphics[width=0.92\linewidth]{figures/fig1_eth_scatter.pdf}
+  \caption{Diagonal elements of $\sigma_1^x$ against energy density at 10 sites and 18 sites in the integrable regime (a) and the chaotic regime (b), with the canonical curve at 18 sites. Insets magnify the central window at 18 sites, and the shaded band marks the central energy-density window used for scatter diagnostics.}
   \label{fig:scatter}
 \end{figure}
 
-In the integrable case shown in Fig.~\ref{fig:scatter}(a), the sector dimension grows almost ninetyfold from 44 at 10 sites to 3914 at 18 sites, yet the diagonal elements remain spread across a broad layered band whose maximum deviation near the center of the spectrum stays close to 0.10 without a clear downward trend. Eigenstates at the same energy can populate different quasiparticle modes, so the stationary state is described by a generalized Gibbs ensemble (GGE) rather than the conventional thermal ensemble \cite[Sec.~8.1, Eq.~(266)]{dalessio2016}. In the chaotic case shown in Fig.~\ref{fig:scatter}(b), the point cloud collapses from 10 to 18 sites onto a narrow curve, and residual scatter survives mainly near the dilute band edges above energy density 0.7, where the entropy $S(E)$ is small.
+\subsection{Finite-size scaling, level statistics, and off-diagonal structure}
 
-\subsection{Finite-Size Scaling, Level Statistics, and Off-Diagonal Elements}
-
-Figure~\ref{fig:scaling}(a) tracks the scaling of $\Delta_{\mathrm{adj}} O$ in the central window for both $\sigma_1^x$ and $\sigma_1^z\sigma_3^z$, and Table~\ref{tab:summary} collects the main quantities from 8 to 18 sites.
+Chaotic diagonal fluctuations fall exponentially with system size and track the inverse square root of the sector dimension from 14 to 18 sites, matching strong ETH \cite{kim2014} and \cite[Sec.~4.3.1]{dalessio2016} (Fig.~\ref{fig:scaling}a, Table~\ref{tab:summary}). The second-neighbor correlator follows a log-log slope of $-0.46$ against sector dimension, transverse magnetization drops by a factor of 1.78 from 16 to 18 sites (close to the 1.85 dimension factor), and the largest diagonal deviation shrinks from 0.161 to 0.070. Integrable fluctuations decay much more slowly as a power law and remain six times larger at 18 sites (0.0440 versus 0.0075).
 
 \begin{figure}[htb]
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig2_eth_scaling.pdf}
-  \caption{(a) Diagonal scatter $\Delta_{\mathrm{adj}} O$ in the central energy-density window versus $N$ for $\sigma_1^x$ and $\sigma_1^z\sigma_3^z$, with an exponential guide proportional to the inverse square root of $D$. (b) Mean level spacing ratio $\langle r\rangle$ with standard error bars for the resolved chaotic case, the resolved integrable case, and the unresolved chaotic case at 8, 10, and 12 sites. (c) Bulk spacing-ratio distribution $P(r)$ at 18 sites in the chaotic case compared with the analytical GOE and Poisson surmises.}
+  \includegraphics[width=0.95\linewidth]{figures/fig2_eth_scaling.pdf}
+  \caption{Diagonal scatter in the central window versus chain length, with an inverse square root guide, together with mean level spacing ratios for resolved and unresolved cases. The third panel shows the bulk spacing distribution at 18 sites in the chaotic case against GOE and Poisson forms.}
   \label{fig:scaling}
 \end{figure}
 
-In the chaotic regime of Fig.~\ref{fig:scaling}(a), the scatter of both operators decreases exponentially and follows the inverse-square-root guide from 14 to 18 sites. The logarithmic slope with respect to $D$ between 10 and 18 sites is $-0.46$ for $\sigma_1^z\sigma_3^z$, while the drop ratio of $\sigma_1^x$ between 16 and 18 sites is 1.78 compared with the expected dimension-based factor 1.85. The largest diagonal deviation also falls from 0.161 at 8 sites to 0.070 at 18 sites, in agreement with the strong form of ETH \cite{kim2014} and with the diagonal scaling expected in chaotic systems \cite[Sec.~4.3.1]{dalessio2016}. In the integrable case $\Delta_{\mathrm{adj}}O$ decreases slowly and only as a power law, and at 18 sites it remains about six times larger than the chaotic value (0.0440 versus 0.0075).
-
 \begin{table}[htb]
   \centering
-  \caption{Exact diagonalization results in resolved symmetry sectors. Sector \textbf{ch} is the chaotic case with zero momentum and even reflection parity, and sector \textbf{int} is the integrable case with zero momentum, even reflection parity, and even spin-reversal parity. The last two columns report the microcanonical-canonical difference at zero energy density in the chaotic case and the off-diagonal Gaussian ratio $\Gamma_{\mathrm{off}}$ defined in Eq.~\eqref{eq:metrics}.}
+  \caption{Exact diagonalization results in resolved symmetry sectors. Sector ch is the chaotic case with zero momentum and even reflection parity, and sector int is the integrable case with zero momentum, even reflection parity, and even spin-reversal parity. The last two columns report the microcanonical-canonical difference at zero energy density in the chaotic case and the off-diagonal Gaussian ratio $\Gamma_{\mathrm{off}}$ defined in Eq.~\eqref{eq:metrics}.}
   \label{tab:summary}
   \setlength{\tabcolsep}{4.2pt}
   \small
@@ -232,20 +224,45 @@ In the chaotic regime of Fig.~\ref{fig:scaling}(a), the scatter of both operator
   \end{tabular}
 \end{table}
 
-Figure~\ref{fig:scaling}(b) shows that $\langle r\rangle$ in the chaotic sector approaches the GOE value from 12 sites onward and reaches 0.5268 with a standard error of 0.0041 at 18 sites, within one standard deviation of 0.5307. If translation and reflection symmetries are not resolved, exact degeneracies between momenta of opposite sign set many adjacent spacings to zero and depress $\langle r\rangle$ to about 0.068. In the integrable case $\langle r\rangle$ stays between 0.23 and 0.35, below the Poisson value 0.386. Direct inspection of the spectrum reveals exact degeneracies in 12\% to 23\% of the middle spacings even after full symmetry resolution, produced by free-fermion states such as four-quasiparticle configurations with paired momenta summing to $\pi$. Off-diagonal elements of $\sigma_1^x$ at the center of the spectrum, illustrated in Fig.~\ref{fig:offdiag} for 16 sites, provide a complementary test: their root-mean-square value in the chaotic case falls with logarithmic slope $-0.53$ against $\ln D$, and the ratio $\Gamma_{\mathrm{off}}$ remains close to the Gaussian value of about 1.57 \cite[Sec.~4.3.1]{dalessio2016}. In the integrable case free-fermion selection rules set most off-diagonal elements to zero, and $\Gamma_{\mathrm{off}}$ reaches 6673.
+Level statistics tell the same story once all symmetries are resolved (Fig.~\ref{fig:scaling}b and c). From 12 sites onward, the chaotic spacing ratio settles at the GOE prediction, reaching 0.5268 with error 0.0041 at 18 sites, whereas leaving translation and reflection unresolved introduces exact opposite-momentum doublets that collapse the ratio to 0.068. In the integrable sector, the ratio stays between 0.23 and 0.35, below the Poisson benchmark of 0.386, because 12\% to 23\% of bulk spacings remain exactly degenerate from multi-quasiparticle momentum pairings.
+
+Off-diagonal matrix elements directly confirm the second term of Eq.~\eqref{eq:eth} \cite[Sec.~4.3.1]{dalessio2016} (Fig.~\ref{fig:offdiag}). In the chaotic chain, the central matrix is dense and banded, its root-mean-square magnitude scales with dimension to the power $-0.53$, its spectral envelope falls smoothly by three decades at high frequency, and elements in the low-frequency shell up to 1.20 follow a standard Gaussian over four decades (Gaussian ratio near 1.57). In the integrable chain, free-fermion selection rules zero out almost every off-diagonal entry, cut off the spectral envelope sharply at the two-quasiparticle edge near 7.62, and drive the Gaussian ratio to 6673 at 18 sites.
 
 \begin{figure}[htb]
   \centering
-  \includegraphics[width=0.94\linewidth]{figures/fig3_eth_offdiag.pdf}
-  \caption{Off-diagonal matrix-element anatomy of $\sigma_1^x$ at 16 sites. (a) Split-triangle eigenbasis heatmap over 120 central eigenstates, contrasting the dense chaotic upper triangle with the sparse integrable lower triangle (magnitudes clipped below $10^{-4.5}$). (b) Rescaled spectral envelope versus energy difference $\omega$, showing a smooth exponential high-frequency decay in the chaotic sector against discrete integrable peaks truncated at the two-quasiparticle edge near 7.62. (c) Standardized density $P(x)$ in the common low-frequency shell up to 1.20, where chaotic elements follow the standard normal curve (Gaussian ratio 1.61) while integrable elements concentrate sharply at zero (Gaussian ratio 378).}
+  \includegraphics[width=0.95\linewidth]{figures/fig3_eth_offdiag.pdf}
+  \caption{Off-diagonal elements of $\sigma_1^x$ at 16 sites in the chaotic and integrable sectors, shown as split matrix heatmaps with rescaled spectral envelopes. The third panel compares element distributions in the common low-frequency shell up to 1.20 against a standard Gaussian in the chaotic case.}
   \label{fig:offdiag}
 \end{figure}
 
-\section{Discussion of Small-Size Limits and Conclusion}
+\subsection{Computational resources}
 
-Comparison of results from 8 to 18 sites shows three concrete limitations that small sizes impose on an ETH test.
+All exact diagonalization sweeps ran on the IASBS HPC cluster (node \textsf{nod03}, Intel Core i9-14900K) using 8 physical cores, 8 OpenBLAS threads, and a 16 GB Slurm memory allocation, finishing the full sweep in 46 s. Table~\ref{tab:resources} summarizes the wall time and peak solver memory for each chain length, showing why dense diagonalization meets a practical single-node ceiling near 20 sites.
 
-\textbf{1. Canonical and microcanonical ensembles differ at order $N^{-1}$.} The canonical ensemble averages over an energy width with variance $\sigma_e^2$, and the resulting shift is
+\begin{table}[htb]
+  \centering
+  \caption{Wall times sum Hamiltonian build and diagonalization (build + diag) on 8 physical cores with 8 BLAS threads on IASBS \textsf{nod03}. Peak RAM estimates the dense \textsf{dsyevd} working set within the 16 GB Slurm allocation.}
+  \label{tab:resources}
+  \setlength{\tabcolsep}{3pt}
+  \footnotesize
+  \begin{tabular}{ccccc}
+    \toprule
+    $N$ & \shortstack{Resolved $D$\\(ch $|$ int)} & \shortstack{Wall time [s]\\(ch $|$ int)} & \shortstack{Peak RAM\\(ch $|$ int)} & \shortstack{Unresolved\\$D$ / time [s]} \\
+    \midrule
+    $8$  & $30 \mid 18$     & $<0.01 \mid <0.01$ & $<1\text{ MB} \mid <1\text{ MB}$     & $256$ / $0.02 \mid 0.02$ \\
+    $10$ & $78 \mid 44$     & $0.01 \mid 0.03$   & $<1\text{ MB} \mid <1\text{ MB}$     & $1024$ / $0.26 \mid 0.23$ \\
+    $12$ & $224 \mid 122$   & $0.04 \mid 0.01$   & $1.2\text{ MB} \mid 0.4\text{ MB}$   & $4096$ / $6.91 \mid 4.74$ \\
+    $14$ & $687 \mid 362$   & $0.05 \mid 0.02$   & $11\text{ MB} \mid 3.1\text{ MB}$    & --- \\
+    $16$ & $2250 \mid 1162$ & $0.54 \mid 0.22$   & $122\text{ MB} \mid 32\text{ MB}$    & --- \\
+    $18$ & $7685 \mid 3914$ & $20.98 \mid 3.31$  & $1.42\text{ GB} \mid 0.37\text{ GB}$ & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Small-size limitations and conclusion}
+
+\textit{1. Finite-size shift between canonical and microcanonical ensembles.} Because the canonical ensemble averages over a nonzero energy spread, its thermal curve shifts away from the microcanonical curve in inverse proportion to system size \cite[Sec.~4.2.1, Eq.~(70)]{dalessio2016}:
 \begin{equation}
 \begin{aligned}
   O_{\mathrm{can}}(e_0) - O_{\mathrm{mc}}(e_0) &\approx \frac{1}{2}\, O''_{\mathrm{mc}}(e_0)\,\sigma_e^2 = O\!\left(\frac{1}{N}\right), \\
@@ -253,18 +270,16 @@ Comparison of results from 8 to 18 sites shows three concrete limitations that s
 \end{aligned}
 \label{eq:ensemble}
 \end{equation}
-This difference follows from the Taylor expansion of the microcanonical curve around $e_0$ and is discussed in \cite[Sec.~4.2.1, Eq.~(70)]{dalessio2016}. At zero energy density the canonical expectation of $\sigma_1^x$ over the full Hilbert space vanishes by spin-flip symmetry, yet the nonzero curvature of the microcanonical curve places the microcanonical value above the canonical value by 0.034 at 8 sites and 0.017 at 18 sites. Table~\ref{tab:summary} lists this shift in its sixth column, and the same effect produces the small upward offset of the points above the black curve in Fig.~\ref{fig:scatter}(b). Because the difference decreases only as $N^{-1}$, at 18 sites it exceeds the intrinsic eigenstate scatter of 0.0075 by more than a factor of two. Comparing eigenstate values directly with the canonical curve can therefore mask the true exponential decay of ETH.
+At zero energy density, spin-flip symmetry fixes the full-space canonical expectation of $\sigma_1^x$ to zero, yet nonzero curvature leaves a microcanonical offset of 0.034 at 8 sites and 0.017 at 18 sites (Table~\ref{tab:summary}, Fig.~\ref{fig:scatter}b). Since this shift fades only as the inverse of chain length, at 18 sites it still exceeds the intrinsic eigenstate scatter of 0.0075 by more than a factor of two, so direct comparison against the canonical curve hides the true exponential ETH decay.
 
-\textbf{2. Statistical noise and the pre-asymptotic regime at 8 and 10 sites.} After symmetry resolution, the chaotic sector has dimension 30 at 8 sites and dimension 78 at 10 sites, and the central window contains only 8 to 27 states. The mean ratio $\langle r\rangle$ sits above the GOE value with a large error bar and equals 0.613 with a standard error of 0.057 at 8 sites. Even at 8 sites the chaotic value of $\Delta_{\mathrm{adj}}\sigma_1^x$ is 0.084, slightly above the integrable value of 0.071. Only from 12 sites onward, where the chaotic sector dimension reaches 224, do the exponential versus power-law scaling and the convergence to GOE become unambiguous.
+\textit{2. Statistical noise at 8 and 10 sites.} Symmetry reduction leaves only 30 chaotic states at 8 sites and 78 at 10 sites, with just 8 to 27 states inside the central energy window. At those dimensions, the spacing ratio overshoots GOE with wide uncertainty (0.613 with error 0.057 at 8 sites), and chaotic diagonal scatter (0.084) even exceeds the integrable value (0.071). Clean separation between exponential ETH scaling and integrable power-law decay appears only from 12 sites (224 chaotic states) onward.
 
-\textbf{3. Spectrum-edge effects and sensitivity to symmetry resolution.} In short chains a large fraction of levels lies near the dilute band edges, where the entropy $S(E)$ is small and ETH convergence occurs late; even at 18 sites outliers persist above energy density 0.7. The exponential growth of the Hilbert space still limits full diagonalization, and neglecting even one discrete symmetry scrambles the spectral tests.
+\textit{3. Dilute band edges and symmetry mixing.} In short chains, many energy levels sit near the dilute edges of the spectrum where small entropy delays ETH convergence, leaving visible outliers above energy density 0.7 even at 18 sites. Missing even a single discrete symmetry mixes independent sectors and breaks spectral diagnostics, as seen when the unresolved spacing ratio falls to 0.068.
 
-Results for the mixed-field Ising chain show that thermalization in an isolated quantum system without an external bath originates from the chaotic structure of individual eigenstates. The exponential decay of diagonal and off-diagonal scatter with the inverse square root of the Hilbert-space dimension supports this picture, and a reliable finite-size test requires full symmetry resolution together with diagnostics that avoid the canonical shift of order $N^{-1}$.
+These results show that thermalization in an isolated mixed-field Ising chain grows directly out of chaotic eigenstate structure: exponential diagonal narrowing, GOE level repulsion, and Gaussian off-diagonal matrix elements. A reliable finite-size ETH test therefore needs full symmetry resolution, chains of at least 12 sites, and diagnostics that sidestep the inverse-size canonical shift.
 
 \section*{AI Disclosure}
-{\small
-I used AI tools only for wording, phrasing edits, and minor formatting; I performed and verified all modeling, code, calculations, and physical analysis independently.
-}
+{\small I used AI tools only for wording polish and \LaTeX{} formatting; I carried out the modeling, code, numerical runs, physical analysis, and reference checks myself.}
 
 \begin{thebibliography}{9}
   \footnotesize

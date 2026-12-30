@@ -25,10 +25,8 @@ def main() -> None:
         (f3, plot_offdiag_anatomy),
     ]
     for fp, builder in jobs:
-        protected = fp.name == "fig1_eth_scatter.pdf"
-        if fp.exists() and (not args.force or protected):
-            reason = "protected; left untouched" if args.force else "exists; use --force to rebuild"
-            print(f"kept {fp} ({reason})")
+        if fp.exists() and not args.force:
+            print(f"kept {fp} (exists; use --force to rebuild)")
             continue
         if builder is plot_offdiag_anatomy:
             stats = builder(args.data_dir, fp)
